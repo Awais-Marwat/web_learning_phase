@@ -1,35 +1,14 @@
-const max = prompt("Enter a max number");
-console.log(max);
-
-const random = Math.floor(Math.random() * max + 1);
-//console.log(random);
-
-let guess = prompt("Guess the number");
-while(true)
+function multipleGreet(func, n)
 {
-    if(guess=="quit")
+    for(let i=1; i<=n; i++)
     {
-        console.log("User quit");
-        break;
+        func();
     }
-    if(guess==random)
-    {
-        console.log("Congrats! You guessed the number! random number was :",random)
-        break;
-    }
-
-    else if(guess<random)
-    {
-        guess = prompt("your guess was too small! guess again...")
-    }
-
-    else if(guess>random)
-    {
-        guess = prompt("your guess was too large! guess again...")
-    }
-    else
-    {
-        guess = prompt("your guess was wrong. please try again!")
-    }
-
 }
+
+let greet = function()
+{
+    console.log("Hello");
+}
+
+multipleGreet(greet,10);
